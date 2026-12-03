@@ -1,0 +1,6 @@
+# 冲突组 3: threshold both 与 detection_filter 混合叠加, 多行续写规则
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"FLOOD ping sweep burst"; \
+    content:"AAAA"; \
+    threshold:type both, track by_src, count 5, seconds 30; \
+    classtype:icmp-event; sid:4000201; rev:1;)
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"FLOOD ping sweep burst"; content:"AAAA"; detection_filter:track by_src, count 8, seconds 30; classtype:icmp-event; sid:4000205; rev:3;)

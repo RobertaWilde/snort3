@@ -1,0 +1,4 @@
+# 冲突组 2: threshold limit 叠加 + 未限流规则绕过阈值
+alert tcp $EXTERNAL_NET any -> $HOME_NET 8080 (msg:"WEB-ATTACK admin panel probe"; flow:to_server,established; content:"/admin/login.php"; threshold:type limit, track by_src, count 1, seconds 60; classtype:web-application-attack; sid:4000101; rev:2;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 8080 (msg:"WEB-ATTACK admin panel probe"; flow:to_server,established; content:"/admin/login.php"; threshold:type limit, track by_src, count 2, seconds 60; classtype:web-application-attack; sid:4000102; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 8080 (msg:"WEB-ATTACK admin panel probe"; flow:to_server,established; content:"/admin/login.php"; classtype:web-application-attack; sid:4000103; rev:1;)

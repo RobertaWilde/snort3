@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid66735",
+  "B": "/home/dev/feedback/uid66735",
+  "sha": "6b7ced1166bcd5d63dd589d3ab37932ef5800282",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "snort3",
+    "repo": "snort3",
+    "sha": "6b7ced1166bcd5d63dd589d3ab37932ef5800282"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "snort3",
+    "cloneUrl": "https://github.com/RobertaWilde/snort3.git"
+  },
+  "at": "2026-12-03T18:10:52.154Z"
+}

@@ -1,0 +1,7 @@
+# 无冲突规则集: 不同攻击特征 / sid 超出范围 / 单条限流
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"WEB-ATTACK xss attempt"; flow:to_server,established; content:"<script>"; nocase; detection_filter:track by_src, count 5, seconds 60; classtype:web-application-attack; sid:4001001; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"WEB-ATTACK path traversal"; flow:to_server,established; content:"../.."; threshold:type limit, track by_src, count 3, seconds 120; classtype:web-application-attack; sid:4001002; rev:1;)
+alert udp $EXTERNAL_NET any -> $HOME_NET 53 (msg:"DNS suspicious query"; content:"|01 00 00 01|"; threshold:type both, track by_dst, count 20, seconds 10; classtype:bad-unknown; sid:4001003; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 443 (msg:"WEB-ATTACK xss attempt alt port"; flow:to_server,established; content:"<script>"; nocase; classtype:web-application-attack; sid:4001004; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"WEB-ATTACK xss legacy sig"; flow:to_server,established; content:"<script>"; nocase; threshold:type limit, track by_src, count 1, seconds 300; classtype:web-application-attack; sid:4009001; rev:1;)
+alert tcp $HOME_NET any -> $EXTERNAL_NET 25 (msg:"SMTP outbound spam burst"; flow:to_server,established; content:"RCPT TO"; nocase; classtype:policy-violation; sid:4001005; rev:1;)

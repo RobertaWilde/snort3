@@ -3,6 +3,7 @@ add_subdirectory(u2boat)
 add_subdirectory(u2spewfoo)
 add_subdirectory(snort2lua)
 add_subdirectory(show_flows)
+add_subdirectory(rule_conflict)
 
 
 install (FILES appid_detector_builder.sh
